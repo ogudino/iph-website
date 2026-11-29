@@ -74,7 +74,13 @@
     </header>
 
     <main id="main">
-      <section class="intro" data-node="Desktop-7-top" aria-label="Introduction">
+      <section
+        id="who-we-are"
+        class="who"
+        data-node="Desktop-7-top"
+        aria-labelledby="who-heading"
+      >
+        <h2 id="who-heading" class="visually-hidden">Who we are</h2>
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
             <div class="marquee__group">
@@ -108,18 +114,18 @@
           </div>
         </div>
 
-        <div class="intro__body">
-          <p class="intro__eyebrow">
+        <div class="who__body">
+          <p class="who__eyebrow">
             Howdy
             <img
-              class="intro__wave"
+              class="who__wave"
               src="/src/assets/icons/wave.svg"
               alt=""
               width="12"
               height="12"
             />
           </p>
-          <p class="intro__text">
+          <p class="who__text">
             lorem ipsum dolor sit amet consectetur adipiscing elit laborum
             voluptate lorem ipsum dolor sit amet consectetur adipiscing elit
             laborum voluptate et minus ut id culpa laborum cumque et elit iusto

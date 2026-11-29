@@ -1,5 +1,5 @@
 /**
- * IPH website — nav, hero, services.
+ * IPH website — nav, hero, who we are, services.
  * Accordion uses native <details name="…">; light fallback for exclusive open.
  */
 
