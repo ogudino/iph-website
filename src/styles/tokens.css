@@ -1,0 +1,200 @@
+/**
+ * IPH design tokens — Lumos-mirrored scale
+ * Locked with Omar 2026-11-29.
+ * Fonts: Adobe Fonts kit zrh4jim (link in HTML, do not self-host).
+ * Fluid range: 320px → 1440px viewport (same as Lumos).
+ *
+ * Typekit families:
+ *   utopia-std | utopia-std-caption | utopia-std-display
+ *   utopia-std-headline | utopia-std-subhead
+ */
+
+:root {
+  /* ——— Swatches ——— */
+  --light-100: #ffffff;
+  --light-200: #efe9d5; /* raised cream panels */
+  --light-300: #e5dfc8;
+  --dark-700: #035e45; /* deep teal */
+  --dark-800: #024533;
+  --dark-900: #000000;
+  --brand-500: #fb6e62; /* coral */
+  --brand-text: #ffffff;
+  --teal-500: #09926c; /* secondary accent / links */
+
+  /* ——— Theme: light (cream page) ——— */
+  --background: #fdf9e9;
+  --background-2: var(--light-200);
+  --background-skeleton: color-mix(in srgb, var(--dark-900) 6%, var(--background));
+  --text: var(--dark-900);
+  --border: color-mix(in srgb, var(--text) 18%, transparent);
+  --heading-accent: var(--brand-500);
+
+  /* Primary button (coral) */
+  --button-background: var(--brand-500);
+  --button-border: var(--brand-500);
+  --button-text: var(--brand-text);
+  --button-background-hover: color-mix(in srgb, var(--brand-500) 88%, var(--dark-900));
+  --button-border-hover: var(--button-background-hover);
+  --button-text-hover: var(--brand-text);
+
+  /* Secondary button */
+  --button-2-background: transparent;
+  --button-2-border: var(--border);
+  --button-2-text: var(--text);
+  --button-2-background-hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --button-2-border-hover: var(--text);
+  --button-2-text-hover: var(--text);
+
+  /* Links */
+  --link-text: var(--teal-500);
+  --link-underline: color-mix(in srgb, var(--teal-500) 40%, transparent);
+  --link-text-hover: var(--dark-700);
+  --link-underline-hover: var(--dark-700);
+
+  /* ——— Type primitives (Adobe Fonts / Typekit zrh4jim) ——— */
+  --primary-family: "utopia-std", "Times New Roman", Times, serif;
+  --display-family: "utopia-std-display", var(--primary-family);
+  --subhead-family: "utopia-std-subhead", var(--primary-family);
+  --caption-family: "utopia-std-caption", var(--primary-family);
+  --headline-family: "utopia-std-headline", var(--primary-family);
+  --primary-regular: 400;
+  --primary-medium: 500;
+  --primary-bold: 700;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0em;
+
+  --line-height-small: 1;
+  --line-height-medium: 1.1;
+  --line-height-large: 1.3;
+  --line-height-huge: 1.5;
+
+  /* ——— Borders & focus ——— */
+  --border-width: 0.0625rem;
+  --focus-width: 0.125rem;
+  --focus-offset: 0.1827rem;
+  --focus-offset-inner: calc(var(--focus-width) * -1);
+
+  /* ——— Motion ——— */
+  --hover-duration: 200ms;
+  --hover-ease: ease;
+  --open-duration: var(--hover-duration);
+  --open-ease: var(--hover-ease);
+
+  /* ——— Radius ——— */
+  --radius-small: 0.5rem; /* 8px — matches Figma */
+  --radius-main: 1rem;
+  --radius-round: 100vw;
+
+  /* ——— Fluid viewport ——— */
+  --viewport-min: 320;
+  --viewport-max: 1440;
+
+  /* ——— Max width ——— */
+  --max-width-small: 70rem;
+  --max-width-main: calc(var(--viewport-max) / 16 * 1rem);
+  --max-width-full: 100%;
+  --nav-height: 5rem;
+
+  /*
+   * Fluid helper: between vmin and vmax, interpolate min→max (px units as numbers).
+   * Usage pattern matches Lumos clamp over 320–1440.
+   */
+  --fluid: ((100vw - (var(--viewport-min) * 1px)) / (var(--viewport-max) - var(--viewport-min)));
+
+  /* ——— Site layout (Figma max = Lumos max) ——— */
+  --site-margin-min: 16;
+  --site-margin-max: 48;
+  --site-margin: clamp(
+    calc(var(--site-margin-min) * 1px),
+    calc(var(--site-margin-min) * 1px + (var(--site-margin-max) - var(--site-margin-min)) * var(--fluid)),
+    calc(var(--site-margin-max) * 1px)
+  );
+
+  --site-gutter-min: 16;
+  --site-gutter-max: 32;
+  --site-gutter: clamp(
+    calc(var(--site-gutter-min) * 1px),
+    calc(var(--site-gutter-min) * 1px + (var(--site-gutter-max) - var(--site-gutter-min)) * var(--fluid)),
+    calc(var(--site-gutter-max) * 1px)
+  );
+
+  --site-width: calc(100% - var(--site-margin) * 2);
+
+  /* ——— Spacing scale ——— */
+  --space-1-min: 6;
+  --space-1-max: 8;
+  --space-1: clamp(6px, calc(6px + 2 * var(--fluid)), 8px);
+
+  --space-2-min: 10;
+  --space-2-max: 12;
+  --space-2: clamp(10px, calc(10px + 2 * var(--fluid)), 12px);
+
+  --space-3-min: 14;
+  --space-3-max: 16;
+  --space-3: clamp(14px, calc(14px + 2 * var(--fluid)), 16px);
+
+  --space-4-min: 20;
+  --space-4-max: 24;
+  --space-4: clamp(20px, calc(20px + 4 * var(--fluid)), 24px);
+
+  --space-5-min: 28;
+  --space-5-max: 32;
+  --space-5: clamp(28px, calc(28px + 4 * var(--fluid)), 32px);
+
+  --space-6-min: 32;
+  --space-6-max: 40;
+  --space-6: clamp(32px, calc(32px + 8 * var(--fluid)), 40px);
+
+  --space-7-min: 36;
+  --space-7-max: 48;
+  --space-7: clamp(36px, calc(36px + 12 * var(--fluid)), 48px);
+
+  --space-8-min: 40;
+  --space-8-max: 64;
+  --space-8: clamp(40px, calc(40px + 24 * var(--fluid)), 64px);
+
+  --section-space-small: clamp(48px, calc(48px + 32 * var(--fluid)), 80px);
+  --section-space-medium: clamp(64px, calc(64px + 48 * var(--fluid)), 112px);
+  --section-space-large: clamp(88px, calc(88px + 72 * var(--fluid)), 160px);
+  --section-space-nav-overlap: clamp(160px, calc(160px + 64 * var(--fluid)), 224px);
+
+  /* ——— Type styles (Lumos fluid ranges; Utopia as family) ——— */
+  --display: clamp(64px, calc(64px + 48 * var(--fluid)), 112px);
+  --h1: clamp(48px, calc(48px + 32 * var(--fluid)), 80px);
+  --h2: clamp(40px, calc(40px + 24 * var(--fluid)), 64px);
+  --h3: clamp(36px, calc(36px + 12 * var(--fluid)), 48px);
+  --h4: clamp(28px, calc(28px + 4 * var(--fluid)), 32px);
+  --h5: clamp(22px, calc(22px + 2 * var(--fluid)), 24px);
+  --h6: clamp(16px, calc(16px + 2 * var(--fluid)), 18px);
+  --text-large: clamp(18px, calc(18px + 2 * var(--fluid)), 20px);
+  --text-main: clamp(16px, calc(16px + 2 * var(--fluid)), 18px);
+  --text-small: clamp(14px, calc(14px + 2 * var(--fluid)), 16px);
+}
+
+/* Optional: brand surface theme */
+.theme-brand {
+  --background: var(--brand-500);
+  --background-2: color-mix(in srgb, var(--brand-500) 88%, var(--dark-900));
+  --text: var(--brand-text);
+  --border: color-mix(in srgb, var(--text) 24%, transparent);
+  --heading-accent: var(--light-100);
+  --button-background: var(--dark-900);
+  --button-border: var(--dark-900);
+  --button-text: var(--light-100);
+  --link-text: var(--light-100);
+  --link-underline: color-mix(in srgb, var(--light-100) 40%, transparent);
+}
+
+.theme-dark {
+  --background: var(--dark-700);
+  --background-2: var(--dark-800);
+  --text: var(--light-100);
+  --border: color-mix(in srgb, var(--text) 20%, transparent);
+  --heading-accent: var(--brand-500);
+  --button-background: var(--brand-500);
+  --button-border: var(--brand-500);
+  --button-text: var(--brand-text);
+  --link-text: var(--light-100);
+  --link-underline: color-mix(in srgb, var(--light-100) 40%, transparent);
+}
