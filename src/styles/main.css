@@ -380,6 +380,152 @@ ul {
   color: var(--text);
 }
 
+/* ——— Services ——— */
+.services {
+  padding: 0 var(--site-margin) var(--section-space-large);
+  background: var(--background);
+}
+
+.services__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.375rem;
+  align-items: stretch;
+  width: min(100%, 75rem);
+  margin-inline: auto;
+}
+
+.services__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.services__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.875rem;
+}
+
+.services__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5rem;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 18%);
+  font-family: var(--subhead-family);
+  font-size: 0.75rem;
+  font-weight: var(--primary-bold);
+  line-height: var(--line-height-huge);
+  color: var(--dark-700);
+}
+
+.services__title {
+  font-family: var(--display-family);
+  font-size: clamp(2rem, calc(2rem + 1rem * var(--fluid)), 3rem);
+  font-weight: var(--primary-bold);
+  line-height: var(--line-height-small);
+  color: var(--text);
+}
+
+.services__lede {
+  max-width: 36.3125rem;
+  font-size: clamp(1.25rem, calc(1.25rem + 0.25rem * var(--fluid)), 1.5rem);
+  line-height: var(--line-height-small);
+  color: var(--teal-500);
+}
+
+.services__card {
+  width: min(100%, 20.625rem);
+  padding: 2.25rem 1.875rem;
+  border-radius: 1.125rem;
+  background: var(--teal-500);
+  color: var(--brand-text);
+}
+
+.services__card-title {
+  margin-bottom: 1rem;
+  font-family: var(--display-family);
+  font-size: var(--h3);
+  font-style: italic;
+  font-weight: var(--primary-regular);
+  line-height: var(--line-height-small);
+}
+
+.services__card-text {
+  font-size: var(--text-large);
+  line-height: var(--line-height-small);
+}
+
+.services__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.accordion-item {
+  border-radius: 1.125rem;
+  background: var(--background-2);
+  overflow: clip;
+}
+
+.accordion-item__summary {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.875rem;
+  column-gap: 2rem;
+  align-items: center;
+  padding: 1.125rem 1.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-item__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+.accordion-item__title {
+  font-family: var(--display-family);
+  font-size: clamp(1.5rem, calc(1.5rem + 0.5rem * var(--fluid)), 2rem);
+  font-weight: var(--primary-regular);
+  line-height: var(--line-height-small);
+  color: var(--text);
+}
+
+.accordion-item__chevron {
+  width: 1.875rem;
+  height: 1.875rem;
+  background: url("../assets/icons/chevron.svg") center / 1.25rem 0.875rem no-repeat;
+  transition: transform var(--hover-duration) var(--hover-ease);
+}
+
+.accordion-item[open] .accordion-item__chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-item__body {
+  padding: 0 1.875rem 1.125rem 0;
+  margin-left: calc(1.875rem + 2rem + 2rem);
+  margin-right: calc(1.875rem + 1.875rem);
+}
+
+.accordion-item__body p {
+  font-size: var(--text-main);
+  line-height: var(--line-height-huge);
+  color: var(--teal-500);
+}
+
 /* ——— Responsive ——— */
 @media (max-width: 56.25rem) {
   .nav__links {
@@ -410,6 +556,15 @@ ul {
   .intro {
     gap: 3rem;
   }
+
+  .services__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .services__copy {
+    gap: var(--space-6);
+  }
 }
 
 @media (max-width: 35rem) {
@@ -420,5 +575,21 @@ ul {
 
   .nav__cta {
     font-size: var(--text-small);
+  }
+
+  .accordion-item__summary {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 1.5rem;
+    gap: var(--space-3);
+    padding: 1rem 1.25rem;
+  }
+
+  .accordion-item__body {
+    padding: 0 1.25rem 1rem;
+    padding-left: calc(1.25rem + 1.75rem + var(--space-3));
+    padding-right: calc(1.25rem + 1.5rem + var(--space-3));
+  }
+
+  .services__card {
+    padding: 1.75rem 1.25rem;
   }
 }
