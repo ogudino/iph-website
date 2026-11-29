@@ -1,8 +1,8 @@
 /**
  * IPH design tokens — Lumos-mirrored scale
- * Locked with Omar 2026-11-29.
+ * Locked with Omar 2026-11-29; rem units confirmed 2026-11-29.
  * Fonts: Adobe Fonts kit zrh4jim (link in HTML, do not self-host).
- * Fluid range: 320px → 1440px viewport (same as Lumos).
+ * Fluid range: 20rem → 90rem viewport (320px → 1440px, same as Lumos).
  *
  * Typekit families:
  *   utopia-std | utopia-std-caption | utopia-std-display
@@ -82,11 +82,11 @@
   --open-ease: var(--hover-ease);
 
   /* ——— Radius ——— */
-  --radius-small: 0.5rem; /* 8px — matches Figma */
+  --radius-small: 0.5rem; /* 8 — matches Figma */
   --radius-main: 1rem;
   --radius-round: 100vw;
 
-  /* ——— Fluid viewport ——— */
+  /* ——— Fluid viewport (unitless px equivalents; rem output below) ——— */
   --viewport-min: 320;
   --viewport-max: 1440;
 
@@ -97,79 +97,56 @@
   --nav-height: 5rem;
 
   /*
-   * Fluid helper: between vmin and vmax, interpolate min→max (px units as numbers).
+   * Fluid helper: between vmin and vmax, interpolate min→max.
    * Usage pattern matches Lumos clamp over 320–1440.
    */
   --fluid: ((100vw - (var(--viewport-min) * 1px)) / (var(--viewport-max) - var(--viewport-min)));
 
   /* ——— Site layout (Figma max = Lumos max) ——— */
-  --site-margin-min: 16;
-  --site-margin-max: 48;
+  --site-margin-min: 1; /* rem */
+  --site-margin-max: 3;
   --site-margin: clamp(
-    calc(var(--site-margin-min) * 1px),
-    calc(var(--site-margin-min) * 1px + (var(--site-margin-max) - var(--site-margin-min)) * var(--fluid)),
-    calc(var(--site-margin-max) * 1px)
+    calc(var(--site-margin-min) * 1rem),
+    calc(var(--site-margin-min) * 1rem + (var(--site-margin-max) - var(--site-margin-min)) * 1rem * var(--fluid)),
+    calc(var(--site-margin-max) * 1rem)
   );
 
-  --site-gutter-min: 16;
-  --site-gutter-max: 32;
+  --site-gutter-min: 1;
+  --site-gutter-max: 2;
   --site-gutter: clamp(
-    calc(var(--site-gutter-min) * 1px),
-    calc(var(--site-gutter-min) * 1px + (var(--site-gutter-max) - var(--site-gutter-min)) * var(--fluid)),
-    calc(var(--site-gutter-max) * 1px)
+    calc(var(--site-gutter-min) * 1rem),
+    calc(var(--site-gutter-min) * 1rem + (var(--site-gutter-max) - var(--site-gutter-min)) * 1rem * var(--fluid)),
+    calc(var(--site-gutter-max) * 1rem)
   );
 
   --site-width: calc(100% - var(--site-margin) * 2);
 
   /* ——— Spacing scale ——— */
-  --space-1-min: 6;
-  --space-1-max: 8;
-  --space-1: clamp(6px, calc(6px + 2 * var(--fluid)), 8px);
+  --space-1: clamp(0.375rem, calc(0.375rem + 0.125rem * var(--fluid)), 0.5rem);
+  --space-2: clamp(0.625rem, calc(0.625rem + 0.125rem * var(--fluid)), 0.75rem);
+  --space-3: clamp(0.875rem, calc(0.875rem + 0.125rem * var(--fluid)), 1rem);
+  --space-4: clamp(1.25rem, calc(1.25rem + 0.25rem * var(--fluid)), 1.5rem);
+  --space-5: clamp(1.75rem, calc(1.75rem + 0.25rem * var(--fluid)), 2rem);
+  --space-6: clamp(2rem, calc(2rem + 0.5rem * var(--fluid)), 2.5rem);
+  --space-7: clamp(2.25rem, calc(2.25rem + 0.75rem * var(--fluid)), 3rem);
+  --space-8: clamp(2.5rem, calc(2.5rem + 1.5rem * var(--fluid)), 4rem);
 
-  --space-2-min: 10;
-  --space-2-max: 12;
-  --space-2: clamp(10px, calc(10px + 2 * var(--fluid)), 12px);
-
-  --space-3-min: 14;
-  --space-3-max: 16;
-  --space-3: clamp(14px, calc(14px + 2 * var(--fluid)), 16px);
-
-  --space-4-min: 20;
-  --space-4-max: 24;
-  --space-4: clamp(20px, calc(20px + 4 * var(--fluid)), 24px);
-
-  --space-5-min: 28;
-  --space-5-max: 32;
-  --space-5: clamp(28px, calc(28px + 4 * var(--fluid)), 32px);
-
-  --space-6-min: 32;
-  --space-6-max: 40;
-  --space-6: clamp(32px, calc(32px + 8 * var(--fluid)), 40px);
-
-  --space-7-min: 36;
-  --space-7-max: 48;
-  --space-7: clamp(36px, calc(36px + 12 * var(--fluid)), 48px);
-
-  --space-8-min: 40;
-  --space-8-max: 64;
-  --space-8: clamp(40px, calc(40px + 24 * var(--fluid)), 64px);
-
-  --section-space-small: clamp(48px, calc(48px + 32 * var(--fluid)), 80px);
-  --section-space-medium: clamp(64px, calc(64px + 48 * var(--fluid)), 112px);
-  --section-space-large: clamp(88px, calc(88px + 72 * var(--fluid)), 160px);
-  --section-space-nav-overlap: clamp(160px, calc(160px + 64 * var(--fluid)), 224px);
+  --section-space-small: clamp(3rem, calc(3rem + 2rem * var(--fluid)), 5rem);
+  --section-space-medium: clamp(4rem, calc(4rem + 3rem * var(--fluid)), 7rem);
+  --section-space-large: clamp(5.5rem, calc(5.5rem + 4.5rem * var(--fluid)), 10rem);
+  --section-space-nav-overlap: clamp(10rem, calc(10rem + 4rem * var(--fluid)), 14rem);
 
   /* ——— Type styles (Lumos fluid ranges; Utopia as family) ——— */
-  --display: clamp(64px, calc(64px + 48 * var(--fluid)), 112px);
-  --h1: clamp(48px, calc(48px + 32 * var(--fluid)), 80px);
-  --h2: clamp(40px, calc(40px + 24 * var(--fluid)), 64px);
-  --h3: clamp(36px, calc(36px + 12 * var(--fluid)), 48px);
-  --h4: clamp(28px, calc(28px + 4 * var(--fluid)), 32px);
-  --h5: clamp(22px, calc(22px + 2 * var(--fluid)), 24px);
-  --h6: clamp(16px, calc(16px + 2 * var(--fluid)), 18px);
-  --text-large: clamp(18px, calc(18px + 2 * var(--fluid)), 20px);
-  --text-main: clamp(16px, calc(16px + 2 * var(--fluid)), 18px);
-  --text-small: clamp(14px, calc(14px + 2 * var(--fluid)), 16px);
+  --display: clamp(4rem, calc(4rem + 3rem * var(--fluid)), 7rem);
+  --h1: clamp(3rem, calc(3rem + 2rem * var(--fluid)), 5rem);
+  --h2: clamp(2.5rem, calc(2.5rem + 1.5rem * var(--fluid)), 4rem);
+  --h3: clamp(2.25rem, calc(2.25rem + 0.75rem * var(--fluid)), 3rem);
+  --h4: clamp(1.75rem, calc(1.75rem + 0.25rem * var(--fluid)), 2rem);
+  --h5: clamp(1.375rem, calc(1.375rem + 0.125rem * var(--fluid)), 1.5rem);
+  --h6: clamp(1rem, calc(1rem + 0.125rem * var(--fluid)), 1.125rem);
+  --text-large: clamp(1.125rem, calc(1.125rem + 0.125rem * var(--fluid)), 1.25rem);
+  --text-main: clamp(1rem, calc(1rem + 0.125rem * var(--fluid)), 1.125rem);
+  --text-small: clamp(0.875rem, calc(0.875rem + 0.125rem * var(--fluid)), 1rem);
 }
 
 /* Optional: brand surface theme */
