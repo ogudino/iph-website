@@ -1,0 +1,177 @@
+/**
+ * IPH design tokens — Lumos-mirrored scale
+ * Locked with Omar 2026-11-29; rem units confirmed 2026-11-29.
+ * Fonts: Adobe Fonts kit zrh4jim (link in HTML, do not self-host).
+ * Fluid range: 20rem → 90rem viewport (320px → 1440px, same as Lumos).
+ *
+ * Typekit families:
+ *   utopia-std | utopia-std-caption | utopia-std-display
+ *   utopia-std-headline | utopia-std-subhead
+ */
+
+:root {
+  /* ——— Swatches ——— */
+  --light-100: #ffffff;
+  --light-200: #efe9d5; /* raised cream panels */
+  --light-300: #e5dfc8;
+  --dark-700: #035e45; /* deep teal */
+  --dark-800: #024533;
+  --dark-900: #000000;
+  --brand-500: #fb6e62; /* coral */
+  --brand-text: #ffffff;
+  --teal-500: #09926c; /* secondary accent / links */
+
+  /* ——— Theme: light (cream page) ——— */
+  --background: #fdf9e9;
+  --background-2: var(--light-200);
+  --background-skeleton: color-mix(in srgb, var(--dark-900) 6%, var(--background));
+  --text: var(--dark-900);
+  --border: color-mix(in srgb, var(--text) 18%, transparent);
+  --heading-accent: var(--brand-500);
+
+  /* Primary button (coral) */
+  --button-background: var(--brand-500);
+  --button-border: var(--brand-500);
+  --button-text: var(--brand-text);
+  --button-background-hover: color-mix(in srgb, var(--brand-500) 88%, var(--dark-900));
+  --button-border-hover: var(--button-background-hover);
+  --button-text-hover: var(--brand-text);
+
+  /* Secondary button */
+  --button-2-background: transparent;
+  --button-2-border: var(--border);
+  --button-2-text: var(--text);
+  --button-2-background-hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --button-2-border-hover: var(--text);
+  --button-2-text-hover: var(--text);
+
+  /* Links */
+  --link-text: var(--teal-500);
+  --link-underline: color-mix(in srgb, var(--teal-500) 40%, transparent);
+  --link-text-hover: var(--dark-700);
+  --link-underline-hover: var(--dark-700);
+
+  /* ——— Type primitives (Adobe Fonts / Typekit zrh4jim) ——— */
+  --primary-family: "utopia-std", "Times New Roman", Times, serif;
+  --display-family: "utopia-std-display", var(--primary-family);
+  --subhead-family: "utopia-std-subhead", var(--primary-family);
+  --caption-family: "utopia-std-caption", var(--primary-family);
+  --headline-family: "utopia-std-headline", var(--primary-family);
+  --primary-regular: 400;
+  --primary-medium: 500;
+  --primary-bold: 700;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0em;
+
+  --line-height-small: 1;
+  --line-height-medium: 1.1;
+  --line-height-large: 1.3;
+  --line-height-huge: 1.5;
+
+  /* ——— Borders & focus ——— */
+  --border-width: 0.0625rem;
+  --focus-width: 0.125rem;
+  --focus-offset: 0.1827rem;
+  --focus-offset-inner: calc(var(--focus-width) * -1);
+
+  /* ——— Motion ——— */
+  --hover-duration: 200ms;
+  --hover-ease: ease;
+  --open-duration: var(--hover-duration);
+  --open-ease: var(--hover-ease);
+
+  /* ——— Radius ——— */
+  --radius-small: 0.5rem; /* 8 — matches Figma */
+  --radius-main: 1rem;
+  --radius-round: 100vw;
+
+  /* ——— Fluid viewport (unitless px equivalents; rem output below) ——— */
+  --viewport-min: 320;
+  --viewport-max: 1440;
+
+  /* ——— Max width ——— */
+  --max-width-small: 70rem;
+  --max-width-main: calc(var(--viewport-max) / 16 * 1rem);
+  --max-width-full: 100%;
+  --nav-height: 5rem;
+
+  /*
+   * Fluid helper: between vmin and vmax, interpolate min→max.
+   * Usage pattern matches Lumos clamp over 320–1440.
+   */
+  --fluid: ((100vw - (var(--viewport-min) * 1px)) / (var(--viewport-max) - var(--viewport-min)));
+
+  /* ——— Site layout (Figma max = Lumos max) ——— */
+  --site-margin-min: 1; /* rem */
+  --site-margin-max: 3;
+  --site-margin: clamp(
+    calc(var(--site-margin-min) * 1rem),
+    calc(var(--site-margin-min) * 1rem + (var(--site-margin-max) - var(--site-margin-min)) * 1rem * var(--fluid)),
+    calc(var(--site-margin-max) * 1rem)
+  );
+
+  --site-gutter-min: 1;
+  --site-gutter-max: 2;
+  --site-gutter: clamp(
+    calc(var(--site-gutter-min) * 1rem),
+    calc(var(--site-gutter-min) * 1rem + (var(--site-gutter-max) - var(--site-gutter-min)) * 1rem * var(--fluid)),
+    calc(var(--site-gutter-max) * 1rem)
+  );
+
+  --site-width: calc(100% - var(--site-margin) * 2);
+
+  /* ——— Spacing scale ——— */
+  --space-1: clamp(0.375rem, calc(0.375rem + 0.125rem * var(--fluid)), 0.5rem);
+  --space-2: clamp(0.625rem, calc(0.625rem + 0.125rem * var(--fluid)), 0.75rem);
+  --space-3: clamp(0.875rem, calc(0.875rem + 0.125rem * var(--fluid)), 1rem);
+  --space-4: clamp(1.25rem, calc(1.25rem + 0.25rem * var(--fluid)), 1.5rem);
+  --space-5: clamp(1.75rem, calc(1.75rem + 0.25rem * var(--fluid)), 2rem);
+  --space-6: clamp(2rem, calc(2rem + 0.5rem * var(--fluid)), 2.5rem);
+  --space-7: clamp(2.25rem, calc(2.25rem + 0.75rem * var(--fluid)), 3rem);
+  --space-8: clamp(2.5rem, calc(2.5rem + 1.5rem * var(--fluid)), 4rem);
+
+  --section-space-small: clamp(3rem, calc(3rem + 2rem * var(--fluid)), 5rem);
+  --section-space-medium: clamp(4rem, calc(4rem + 3rem * var(--fluid)), 7rem);
+  --section-space-large: clamp(5.5rem, calc(5.5rem + 4.5rem * var(--fluid)), 10rem);
+  --section-space-nav-overlap: clamp(10rem, calc(10rem + 4rem * var(--fluid)), 14rem);
+
+  /* ——— Type styles (Lumos fluid ranges; Utopia as family) ——— */
+  --display: clamp(4rem, calc(4rem + 3rem * var(--fluid)), 7rem);
+  --h1: clamp(3rem, calc(3rem + 2rem * var(--fluid)), 5rem);
+  --h2: clamp(2.5rem, calc(2.5rem + 1.5rem * var(--fluid)), 4rem);
+  --h3: clamp(2.25rem, calc(2.25rem + 0.75rem * var(--fluid)), 3rem);
+  --h4: clamp(1.75rem, calc(1.75rem + 0.25rem * var(--fluid)), 2rem);
+  --h5: clamp(1.375rem, calc(1.375rem + 0.125rem * var(--fluid)), 1.5rem);
+  --h6: clamp(1rem, calc(1rem + 0.125rem * var(--fluid)), 1.125rem);
+  --text-large: clamp(1.125rem, calc(1.125rem + 0.125rem * var(--fluid)), 1.25rem);
+  --text-main: clamp(1rem, calc(1rem + 0.125rem * var(--fluid)), 1.125rem);
+  --text-small: clamp(0.875rem, calc(0.875rem + 0.125rem * var(--fluid)), 1rem);
+}
+
+/* Optional: brand surface theme */
+.theme-brand {
+  --background: var(--brand-500);
+  --background-2: color-mix(in srgb, var(--brand-500) 88%, var(--dark-900));
+  --text: var(--brand-text);
+  --border: color-mix(in srgb, var(--text) 24%, transparent);
+  --heading-accent: var(--light-100);
+  --button-background: var(--dark-900);
+  --button-border: var(--dark-900);
+  --button-text: var(--light-100);
+  --link-text: var(--light-100);
+  --link-underline: color-mix(in srgb, var(--light-100) 40%, transparent);
+}
+
+.theme-dark {
+  --background: var(--dark-700);
+  --background-2: var(--dark-800);
+  --text: var(--light-100);
+  --border: color-mix(in srgb, var(--text) 20%, transparent);
+  --heading-accent: var(--brand-500);
+  --button-background: var(--brand-500);
+  --button-border: var(--brand-500);
+  --button-text: var(--brand-text);
+  --link-text: var(--light-100);
+  --link-underline: color-mix(in srgb, var(--light-100) 40%, transparent);
+}
